@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Pour Abdelwaheb ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: url("abdelwaheb.jpg") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.box {
+  background: rgba(0,0,0,0.6);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  color: white;
+  z-index: 2;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yes {
+  background: #ff4d88;
+  color: white;
+}
+
+#no {
+  background: #ccc;
+  position: absolute;
+}
+
+#message {
+  display: none;
+  font-size: 24px;
+  margin-top: 20px;
+  color: #ffb6d5;
+}
+
+.heart {
+  position: absolute;
+  top: -10px;
+  color: #ff4d88;
+  font-size: 24px;
+  animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1>Abdelwaheb… veux-tu me pardonner ? 💔</h1>
+  <button id="yes">Oui ❤️</button>
+  <button id="no">Non 😒</button>
+  <div id="message">Je t’aime Abdelwaheb ❤️</div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const message = document.getElementById("message");
+
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+});
+
+yesBtn.addEventListener("click", () => {
+  message.style.display = "block";
+  for (let i = 0; i < 30; i++) {
+    createHeart();
+  }
+});
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}
+</script>
+
+</body>
+</html>
+
